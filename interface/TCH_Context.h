@@ -24,6 +24,7 @@ class TCHContext{
 
     //输出数据
     void SetOutputData(TCHOutput current_output);
+    const TCHOutput& GetOutputData() const;
 
 
     private:

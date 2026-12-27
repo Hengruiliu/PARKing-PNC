@@ -27,6 +27,9 @@ void TCHContext::SetOutputData(TCHOutput current_output)
 
 }
 
+const TCHOutput& TCHContext::GetOutputData() const {
+    return output_data_;
+}
 } 
 }
 }

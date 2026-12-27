@@ -1,6 +1,7 @@
 #ifndef TCH_INTERNAL_DEF_H
 #define TCH_INTERNAL_DEF_H
 #include <cstdint>
+using namespace std;
 namespace adas{
 namespace pnc{
 namespace tch{
@@ -23,8 +24,6 @@ namespace tch{
         float Vxtar;
         TCHStage tch_stage;
     };
-
-
 }
 }
 }

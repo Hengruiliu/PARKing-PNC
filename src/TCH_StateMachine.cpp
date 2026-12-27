@@ -41,10 +41,24 @@ TCHStage TCHStageMachine::UpdateTCHStage(){
         {
             cur_stage = TCH_Stage_Stop;
         }
+        break;
+    case TCH_Stage_Closseloop:
+    if(tch_input.CtrlActive == 0)
+        {
+            cur_stage = TCH_Stage_None;
+        }
+        if(tch_input.VehSpd < MinminumVehSpd4Cloop || tch_input.MaxSpdLimit < MinminumSpd4Drvoff || tch_input.RemainDist < MinminumDist4Drvoff)
+        {
+            cur_stage = TCH_Stage_Stop;
+        }
     
     default:
         break;
     }
+    TCHOutput tch_output{};
+    tch_output.tch_stage = cur_stage;
+    TCHContext::Instance().SetOutputData(tch_output);
+    TCHContext::Instance().SetCurrentState(cur_stage);
     return cur_stage;
 }
 
